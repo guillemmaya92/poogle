@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Poogle</title>
+  <meta name="description" content="The search engine that gives a shit." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=2" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Poogle" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    /* Decide which toilet to show before anything is painted (no swap later). geo.js finishes the job.
+       1. Country remembered from an earlier visit (30 days) → final answer, no network needed.
+       2. Otherwise: guess from the time zone, preload both images and start the country lookup now;
+          the toilet stays invisible until the answer arrives (max ~0.8 s, then the guess is kept). */
+    (function () {
+      var KEY = 'poogle-country', MAX_AGE = 30 * 864e5, SQUAT = ['SG', 'TW', 'CN', 'HK'];
+      var TZ = ['Asia/Singapore', 'Asia/Taipei', 'Asia/Shanghai', 'Asia/Chongqing', 'Asia/Harbin',
+                'Asia/Urumqi', 'Asia/Hong_Kong', 'PRC', 'ROC', 'Singapore', 'Hongkong'];
+      var cached = null, tz = '';
+      try {
+        var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (c && /^[A-Z]{2}$/.test(c.code) && Date.now() - c.t < MAX_AGE) cached = c.code;
+      } catch (e) {}
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var squat = cached ? SQUAT.indexOf(cached) >= 0 : TZ.indexOf(tz) >= 0;
+      var html = document.documentElement;
+      html.setAttribute('data-toilet', squat ? 'squat' : 'western');
+      if (!cached) html.setAttribute('data-toilet-pending', '');
+
+      function preload(base) {
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'image'; l.type = 'image/webp'; l.href = base + '.webp';
+        l.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(l);
+      }
+      preload(squat ? 'toilet_squat' : 'toilet');
+      if (!cached) preload(squat ? 'toilet' : 'toilet_squat');   // so a correction is instant
+
+      window.poogleGeo = {
+        cached: cached,
+        squat: squat,
+        lookup: cached ? null : fetch('https://www.cloudflare.com/cdn-cgi/trace', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (t) { var m = /^loc=([A-Z]{2})$/m.exec(t); return m ? m[1] : ''; })
+          .catch(function () { return ''; })
+      };
+    })();
+  </script>
+</head>
+<body>
+  <main class="page">
+
+    <div class="logo-slot">
+      <h1 class="logo" aria-label="Poogle">
+        <span class="ltr ltr--p" aria-hidden="true">P</span><span class="ltr ltr--o" aria-hidden="true">o</span><span class="toilet-wrap" id="toiletWrap"><picture><source type="image/webp" /><img class="toilet" width="432" height="404" alt="" fetchpriority="high" /></picture><script>(function(){var b=document.documentElement.getAttribute("data-toilet")==="squat"?"toilet_squat":"toilet",p=document.currentScript.previousElementSibling;p.querySelector("source").srcset=b+".webp";p.querySelector("img").src=b+".png";})();</script><noscript><img class="toilet" src="toilet.png" width="432" height="404" alt="" /></noscript><span class="drop" aria-hidden="true"><svg class="poop" id="poop" viewBox="0 0 100 92" aria-hidden="true">
+              <g stroke="#141414" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M14 88C3 88 2 67 15 63L85 63C98 67 97 88 86 88Z" fill="#9c6b3c" />
+                <path d="M24 65C13 65 14 46 28 43L72 43C86 46 87 65 76 65Z" fill="#b07a45" />
+                <path d="M34 45C25 45 27 29 40 26C45 20 50 13 55 5C64 13 71 26 68 36C73 40 73 45 66 45Z" fill="#c28b52" />
+              </g>
+              <g fill="none" stroke-width="3.2" stroke-linecap="round">
+                <path d="M11 80C10 75 12 72 16 70M31 58C30 54 32 51 36 49M42 38C42 34 45 31 48 29" stroke="#dcaa72" />
+                <path d="M89 80C91 76 90 72 86 70M71 58C74 55 73 52 70 50" stroke="#7b4f28" opacity=".7" />
+              </g>
+            </svg></span></span><span class="ltr ltr--g" aria-hidden="true">g</span><span class="ltr ltr--l" aria-hidden="true">l</span><span class="ltr ltr--e" aria-hidden="true">e</span>
+      </h1>
+    </div>
+
+    <div class="ai-title-slot" hidden>
+      <h2 class="ai-title" data-i18n="ai.title">What's on your ass?</h2>
+    </div>
+
+    <div class="search-wrap">
+      <a class="mini-logo" id="miniLogo" href="./" aria-label="Poogle home" data-i18n-attr="aria-label:home.logoLink"><span class="ltr--p">P</span><span class="ltr--o">o</span><span class="ltr--o">o</span><span class="ltr--g">g</span><span class="ltr--l">l</span><span class="ltr--e">e</span></a>
+      <span class="glow" id="glow" aria-hidden="true"></span>
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <button class="plus" type="button" aria-label="More options" title="More options" data-i18n-attr="aria-label:search.moreOptions;title:search.moreOptions">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 4.5v15M4.5 12h15" />
+        </svg>
+      </button>
+
+      <label class="sr-only" for="q" data-i18n="search.label">Search Poogle</label>
+      <textarea id="q" name="q" rows="1" enterkeyhint="search" spellcheck="false" autocapitalize="off" autofocus></textarea>
+
+      <div class="tools">
+        <button class="tool" id="micBtn" type="button" aria-label="Search by voice" title="Search by voice" data-i18n-attr="aria-label:search.voice;title:search.voice">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" />
+          </svg>
+        </button>
+
+        <button class="chip" id="aiBtn" type="button" aria-pressed="false">
+          <svg class="ico-ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10.5" cy="11" r="5.8" />
+            <path d="M6.3 15.2 2.8 18.7" />
+            <path d="M18.2 1.8l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="currentColor" stroke="none" />
+          </svg>
+          <span data-i18n="search.aiMode">AI Mode</span>
+          <svg class="ico-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19.5v-15M5.5 11 12 4.5l6.5 6.5" />
+          </svg>
+        </button>
+      </div>
+    </form>
+    </div>
+
+    <section class="chat" id="chat" aria-live="polite" aria-label="Conversation" data-i18n-attr="aria-label:chat.label" hidden></section>
+
+    <section class="results" id="results" aria-label="Search results" data-i18n-attr="aria-label:results.label" hidden></section>
+
+  </main>
+
+  <!-- English defaults for texts set from JavaScript (fallback if locales/en.json can't load) -->
+  <template data-i18n-defaults>
+    <span data-i18n="search.askPlaceholder">Ask Poogle</span>
+    <span data-i18n="search.send">Send</span>
+    <span data-i18n="chat.error">Something got clogged in the pipes. Try again.</span>
+    <span data-i18n="results.stats">About {count} fine shyt results ({seconds} seconds)</span>
+    <span data-i18n="results.more">More about this result</span>
+    <span data-i18n="results.availability">In stock · Free shipping</span>
+  </template>
+
+  <footer class="footer" hidden>
+    <span class="footer__country" id="country"></span>
+  </footer>
+
+  <script src="geo.js"></script>
+  <script src="i18n.js"></script>
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

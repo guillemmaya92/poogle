@@ -1,0 +1,29 @@
+{
+  "home": {
+    "logoLink": "Poogle home"
+  },
+  "ai": {
+    "title": "What's on your ass?"
+  },
+  "search": {
+    "label": "Search Poogle",
+    "moreOptions": "More options",
+    "voice": "Search by voice",
+    "aiMode": "AI Mode",
+    "send": "Send",
+    "askPlaceholder": "Ask Poogle"
+  },
+  "chat": {
+    "label": "Conversation",
+    "error": "Something got clogged in the pipes. Try again."
+  },
+  "results": {
+    "label": "Search results",
+    "stats": {
+      "one": "About {count} fine shyt result ({seconds} seconds)",
+      "other": "About {count} fine shyt results ({seconds} seconds)"
+    },
+    "more": "More about this result",
+    "availability": "In stock · Free shipping"
+  }
+}

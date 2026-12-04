@@ -1,0 +1,14 @@
+{
+  "ai": {
+    "title": "¿En qué mierda estás pensando?"
+  },
+  "search": {
+    "askPlaceholder": "Pregúntale a Poogle"
+  },
+  "results": {
+    "stats": {
+      "one": "Aproximadamente {count} resultado fine shyt ({seconds} segundos)",
+      "other": "Aproximadamente {count} resultados fine shyt ({seconds} segundos)"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "ai": {
+    "title": "Was zum Scheiß denkst du?"
+  },
+  "search": {
+    "askPlaceholder": "Frag Poogle"
+  },
+  "results": {
+    "stats": {
+      "one": "Ungefähr {count} Fine-Shyt-Ergebnis ({seconds} Sekunden)",
+      "other": "Ungefähr {count} Fine-Shyt-Ergebnisse ({seconds} Sekunden)"
+    }
+  }
+}

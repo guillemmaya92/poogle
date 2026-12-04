@@ -1,0 +1,14 @@
+{
+  "ai": {
+    "title": "A che cazzo stai pensando?"
+  },
+  "search": {
+    "askPlaceholder": "Chiedi a Poogle"
+  },
+  "results": {
+    "stats": {
+      "one": "Circa {count} risultato fine shyt ({seconds} secondi)",
+      "other": "Circa {count} risultati fine shyt ({seconds} secondi)"
+    }
+  }
+}

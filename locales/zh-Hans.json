@@ -1,0 +1,13 @@
+{
+  "ai": {
+    "title": "你脑子里在想什么屎？"
+  },
+  "search": {
+    "askPlaceholder": "问问 Poogle"
+  },
+  "results": {
+    "stats": {
+      "other": "找到约 {count} 条 fine shyt 结果（用时 {seconds} 秒）"
+    }
+  }
+}

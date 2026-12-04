@@ -1,0 +1,14 @@
+{
+  "ai": {
+    "title": "Hva i helvete tenker du på?"
+  },
+  "search": {
+    "askPlaceholder": "Spør Poogle"
+  },
+  "results": {
+    "stats": {
+      "one": "Omtrent {count} fine shyt-resultat ({seconds} sekunder)",
+      "other": "Omtrent {count} fine shyt-resultater ({seconds} sekunder)"
+    }
+  }
+}

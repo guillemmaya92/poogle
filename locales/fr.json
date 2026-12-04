@@ -1,0 +1,14 @@
+{
+  "ai": {
+    "title": "À quoi merde pensez-vous ?"
+  },
+  "search": {
+    "askPlaceholder": "Demande à Poogle"
+  },
+  "results": {
+    "stats": {
+      "one": "Environ {count} résultat fine shyt ({seconds} secondes)",
+      "other": "Environ {count} résultats fine shyt ({seconds} secondes)"
+    }
+  }
+}
